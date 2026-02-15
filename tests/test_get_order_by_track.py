@@ -1,8 +1,10 @@
+import allure
 from helpers.order import create_order, get_order_by_track
 
 
 class TestGetOrderByTrack:
 
+    @allure.title("Получение заказа по треку")
     def test_get_order_by_track_success(self):
         response = create_order()
         track = response.json()["track"]

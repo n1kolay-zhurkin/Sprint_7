@@ -1,9 +1,11 @@
 import pytest
+import allure
 from helpers.order import create_order
 
 
 class TestCreateOrder:
 
+    @allure.title("Создание заказа с разными параметрами цвета")
     @pytest.mark.parametrize("color", [
         ["BLACK"],
         ["GREY"],

@@ -1,20 +1,13 @@
 import requests
+import allure
+from config import BASE_URL
+from data.order_data import ORDER_DATA
 
-BASE_URL = "https://qa-scooter.praktikum-services.ru"
 
-
+@allure.step("Создание заказа")
 def create_order(color=None):
-    payload = {
-        "firstName": "Naruto",
-        "lastName": "Uchiha",
-        "address": "Konoha",
-        "metroStation": 4,
-        "phone": "+79999999999",
-        "rentTime": 5,
-        "deliveryDate": "2026-06-06",
-        "comment": "Test order",
-        "color": color
-    }
+    payload = ORDER_DATA.copy()
+    payload["color"] = color
 
     return requests.post(
         f"{BASE_URL}/api/v1/orders",
@@ -22,6 +15,7 @@ def create_order(color=None):
     )
 
 
+@allure.step("Получение списка заказов")
 def get_orders(params=None):
     return requests.get(
         f"{BASE_URL}/api/v1/orders",
@@ -29,6 +23,7 @@ def get_orders(params=None):
     )
 
 
+@allure.step("Получение заказа по треку")
 def get_order_by_track(track):
     return requests.get(
         f"{BASE_URL}/api/v1/orders/track",
@@ -36,21 +31,9 @@ def get_order_by_track(track):
     )
 
 
+@allure.step("Принятие заказа курьером")
 def accept_order(order_id, courier_id):
     return requests.put(
         f"{BASE_URL}/api/v1/orders/accept/{order_id}",
         params={"courierId": courier_id}
-    )
-
-
-def finish_order(order_id):
-    return requests.put(
-        f"{BASE_URL}/api/v1/orders/finish/{order_id}"
-    )
-
-
-def cancel_order(track):
-    return requests.put(
-        f"{BASE_URL}/api/v1/orders/cancel",
-        params={"track": track}
     )

@@ -1,12 +1,13 @@
+import allure
 from helpers.courier import create_courier, login_courier, delete_courier
-from helpers.order import create_order, accept_order
-import requests
+from helpers.order import create_order, accept_order, get_order_by_track
 
 
 class TestAcceptOrder:
 
+    @allure.title("Успешное принятие заказа курьером")
     def test_accept_order_success(self):
-        payload, response = create_courier()
+        payload, _ = create_courier()
 
         login_response = login_courier(payload["login"], payload["password"])
         courier_id = login_response.json()["id"]
@@ -14,10 +15,7 @@ class TestAcceptOrder:
         order_response = create_order()
         track = order_response.json()["track"]
 
-        order_info = requests.get(
-            "https://qa-scooter.praktikum-services.ru/api/v1/orders/track",
-            params={"t": track}
-        )
+        order_info = get_order_by_track(track)
         order_id = order_info.json()["order"]["id"]
 
         accept_response = accept_order(order_id, courier_id)
